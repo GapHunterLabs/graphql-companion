@@ -19,7 +19,7 @@
     <depends>com.intellij.modules.platform</depends>
 
     <extensions defaultExtensionNs="com.intellij">
-        <fileType name="GraphQL" implementationClass="dev.gaphunter.graphqlcompanion.lang.GraphqlFileType"
+        <fileType name="GraphQL Companion" implementationClass="dev.gaphunter.graphqlcompanion.lang.GraphqlFileType"
                    fieldName="INSTANCE" language="GraphQLCompanion" extensions="graphql;graphqls"/>
         <lang.parserDefinition language="GraphQLCompanion" implementationClass="dev.gaphunter.graphqlcompanion.lang.GraphqlParserDefinition"/>
         <lang.syntaxHighlighterFactory language="GraphQLCompanion" implementationClass="dev.gaphunter.graphqlcompanion.lang.GraphqlSyntaxHighlighterFactory"/>
