@@ -15,12 +15,16 @@
         <p>It can be installed next to another GraphQL plugin. Each file
         extension then opens with one of them, and you choose which one in
         Settings &gt; Editor &gt; File Types.</p>
-        <p>Free. No network access, no telemetry, no popups.</p>
+        <p>Free. No telemetry and no network calls from the plugin itself. Error reports about this
+        plugin go through the IDE to JetBrains Marketplace, from the error dialog or automatically
+        where the IDE's automatic error reporting is on (on by default in IntelliJ IDEA 2026.3.2
+        until you turn it off).</p>
     ]]></description>
 
     <depends>com.intellij.modules.platform</depends>
 
     <extensions defaultExtensionNs="com.intellij">
+        <errorHandler implementation="com.intellij.diagnostic.JetBrainsMarketplaceErrorReportSubmitter"/>
         <fileType name="GraphQL Companion" implementationClass="dev.gaphunter.graphqlcompanion.lang.GraphqlFileType"
                    fieldName="INSTANCE" language="GraphQLCompanion" extensions="graphql;graphqls"/>
         <lang.parserDefinition language="GraphQLCompanion" implementationClass="dev.gaphunter.graphqlcompanion.lang.GraphqlParserDefinition"/>
