@@ -1,9 +1,8 @@
 package dev.gaphunter.graphqlcompanion.schema
 
 /**
- * Pure Kotlin, no VirtualFile/PSI dependency -- the direct fix for the
- * competitor's cited "does not work in projects with multiple schemas"
- * complaint. Groups .graphql/.graphqls file paths into named scopes,
+ * Pure Kotlin, no VirtualFile/PSI dependency. Groups .graphql/.graphqls
+ * file paths into named scopes,
  * either from an explicit .graphqlconfig ("projects": {name: {schema: [...]}})
  * or, when no config exists, by grouping every schema file under the same
  * top-level directory -- so multi-schema projects work out of the box

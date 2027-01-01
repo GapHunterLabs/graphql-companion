@@ -4,13 +4,9 @@ import com.intellij.lexer.LexerBase
 import com.intellij.psi.tree.IElementType
 
 /**
- * Hand-rolled, single-pass lexer for GraphQL SDL/query syntax -- same
- * shape as nginx-companion's NginxLexer, and the direct, structural fix
- * for the competitor's cited "1 char per 1.2-1.4s, no syntax highlighting
- * on 3000+ line files" complaint: a purpose-built scanner for GraphQL's
- * SDL grammar (comments, strings, block strings, numbers, punctuation,
- * names/keywords) is orders of magnitude cheaper per keystroke than a
- * general-purpose incremental parser struggling on scope resolution. No
+ * Hand-rolled, single-pass lexer for GraphQL SDL/query syntax (comments,
+ * strings, block strings, numbers, punctuation, names/keywords), so a
+ * schema file of thousands of lines stays cheap to highlight. No
  * backtracking, no lookahead beyond a handful of characters.
  */
 class GraphqlLexer : LexerBase() {

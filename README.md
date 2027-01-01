@@ -1,8 +1,9 @@
 # GraphQL Companion
 
-IntelliJ-family plugin. Fast syntax highlighting for
-`.graphql`/`.graphqls` files, and multi-schema discovery that works out
-of the box — with or without a `.graphqlconfig` file.
+Fast syntax highlighting for `.graphql`/`.graphqls` files, and
+multi-schema discovery that works out of the box, with or without a
+`.graphqlconfig` file. For IntelliJ IDEA and the other JetBrains IDEs.
+Free, with no account and no telemetry.
 
 ![GraphQL Companion: fast GraphQL schema highlighting, multi-schema projects mapped](docs/media/hero.gif)
 
@@ -11,51 +12,36 @@ On its own:
 
 ## Why it exists
 
-Born from real evidence in JetBrains's own official GraphQL plugin
-(millions of downloads), not assumptions:
+A project with several services often has several GraphQL schemas, and
+some of those files run to thousands of lines. I wanted two things from
+the IDE: schema files that stay readable at that size, and a clear answer
+to "which files belong to which schema".
 
-- "Basically does not work in projects with multiple schemas. The
-  documentation for setting up scopes is terrible and it straight up
-  does not work at all." — multi-schema/multi-endpoint support has been
-  an open, unresolved request since 2016.
-- Performance degrades to roughly 1 character per 1.2-1.4 seconds, with
-  no syntax highlighting at all, on large (3000+ line) `.graphqls`
-  files.
-- A recent regression: schema discovery reported broken after upgrading
-  to a newer IDE version.
+## How it works
 
-## Why built this way
+- **A purpose-built, single-pass lexer.** GraphQL's schema grammar is
+  small and stable: keywords, punctuation, strings, block strings, numbers
+  and names. The plugin scans it in one pass, without backtracking. An
+  automated test checks that a generated schema of 3000 lines is read in
+  less than a second (see `GraphqlLexerTest`).
+- **Multi-schema discovery with no configuration.** Schema files are
+  grouped by directory: the segment before a `schema/` or `graphql/`
+  folder, or the first path segment otherwise. When the project root has a
+  `.graphqlconfig` with a `projects` block, those projects are used
+  instead.
+- **The detected groups are visible** in Settings > Tools > GraphQL
+  Companion. The page looks for them in the background each time it opens.
 
-- **A purpose-built, single-pass lexer, not a general-purpose
-  incremental parser.** GraphQL's SDL grammar is small and stable
-  (keywords, punctuation, strings, block strings, numbers, names) —
-  scanning it with a manual, backtracking-free scanner is orders of
-  magnitude cheaper per keystroke than a parser struggling on scope
-  resolution. This is the direct, structural fix for the cited
-  performance regression, not a bolt-on optimization — verified by an
-  automated test that tokenizes a real 4200-line generated schema file
-  and asserts it completes in well under a second (see
-  `GraphqlLexerTest`'s own latency assertion).
-- **Multi-schema discovery that works with zero configuration.** Schema
-  files are grouped by directory automatically (the segment before a
-  `schema/`/`graphql/` folder, or the first path segment otherwise) — a
-  project doesn't need a working `.graphqlconfig` to get correct
-  multi-schema behavior, unlike the cited "does not work with multiple
-  schemas" complaint. When a `.graphqlconfig` with a `projects` block
-  IS present, it takes priority and is parsed directly (best-effort, no
-  new JSON-parsing dependency — same call already made elsewhere in this
-  workspace).
-- **Detected groups are visible in Settings**, not a black box — the
-  direct fix for "the documentation for setting up scopes is terrible":
-  users can see what was actually detected without reading any docs at
-  all. (Before 0.1.2 this page never showed anything: the discovery was
-  never run on the project, and the page always said "No schema files
-  detected yet". It now runs in the background each time the page
-  opens.)
+## Next to another GraphQL plugin
+
+Both can stay enabled. The IDE opens each file extension with only one of
+them, and you can change which one in Settings > Editor > File Types: move
+the `*.graphql` and `*.graphqls` patterns to the entry you prefer. The
+schema groups are listed either way.
 
 ## Usage
 
-Open any `.graphql`/`.graphqls` file — syntax highlighting is automatic.
+Open any `.graphql`/`.graphqls` file and the highlighting is automatic.
 Settings > Tools > GraphQL Companion shows the schema groups detected in
 the current project.
 
@@ -77,6 +63,14 @@ the current project.
 `demo/` has a realistic multi-service schema layout (see `demo/README.md`)
 plus a large generated schema file used both for manual inspection and
 as the automated lexer-latency test's fixture.
+
+## Support this project
+
+If this tool saved you time, a star on GitHub helps other developers find it: https://github.com/GapHunterLabs/graphql-companion
+
+If you want to help keep it free and maintained, you can buy me a coffee:
+
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?style=flat&logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/gaphunterl1)
 
 ## License
 

@@ -1,4 +1,4 @@
-# Privacy Policy — GraphQL Companion
+# Privacy Policy: GraphQL Companion
 
 **Effective date:** 2026-10-06
 
@@ -9,7 +9,7 @@ is nothing to disclose beyond what's below.
 ## What this plugin collects
 
 **Nothing.** GraphQL Companion does not collect, transmit, or sell
-any data — no source code, no file contents, no usage analytics, no
+any data: no source code, no file contents, no usage analytics, no
 telemetry, no crash reports, no personally identifiable information.
 
 ## What it keeps on your machine

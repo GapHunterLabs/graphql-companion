@@ -111,9 +111,8 @@ class GraphqlLexerTest {
 
     @Test
     fun toleratesLargeSchemaFileWithoutPathologicalSlowdown() {
-        // Direct proof of the fix for the cited "1 char/1.2-1.4s on 3000+
-        // line files" complaint: tokenizing a large, repetitive-but-valid
-        // schema must complete quickly, not just "eventually."
+        // Tokenizing a large, repetitive-but-valid schema must complete
+        // quickly, not just "eventually."
         val large = buildString {
             repeat(3000) { i -> appendLine("type Type$i { id: ID! name: String field$i: Int }") }
         }
