@@ -9,6 +9,13 @@
 - `PRIVACY.md` describes the values the plugin keeps in the IDE's local
   settings.
 
+### Fixed
+
+- The editor colors now carry the name of this plugin. They were named
+  `GRAPHQL_VARIABLE`, `GRAPHQL_COMMENT` and so on. Those names are shared
+  by the whole IDE, and another GraphQL plugin uses `GRAPHQL_VARIABLE`
+  with another default, which the IDE reports as an error.
+
 ## [0.1.2]
 
 ### Fixed
